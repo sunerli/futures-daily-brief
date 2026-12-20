@@ -59,7 +59,7 @@ def build_body(brief: dict) -> str:
             lines.append(f"{it['name']}昨平，昨收 {it['close']:.0f}")
         else:
             lines.append(
-                f"{it['name']}昨{word} {_pct_text(it['pct'])}（{it['change']:+.0f} 点），昨收 {it['close']:.0f}"
+                f"{it['name']}昨{word} {abs(it['pct']):.2f}%（{it['change']:+.0f} 点），昨收 {it['close']:.0f}"
             )
 
     parts = [f"**{_date_short(brief)} 收盘速览（上期所）**", "\n\n".join(lines)]
@@ -81,7 +81,7 @@ def print_brief(brief: dict) -> None:
         if word == "平":
             chg = "平 0.00%（0 点）"
         else:
-            chg = f"{word} {_pct_text(it['pct'])}（{it['change']:+.0f} 点）"
+            chg = f"{word} {abs(it['pct']):.2f}%（{it['change']:+.0f} 点）"
         print(
             f"  {it['name']}（{it['code']}）  昨收 {it['prev_close']:.0f} → 收 {it['close']:.0f}   {chg}"
         )
