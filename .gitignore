@@ -1,0 +1,19 @@
+# ===== 密钥：绝不进 Git =====
+.env
+
+# ===== Python 缓存 =====
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# ===== 自动生成的网页（每天重新生成，不纳入版本管理）=====
+dist/
+
+# ===== 编辑器 / 系统杂项 =====
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
