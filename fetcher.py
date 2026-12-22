@@ -1,10 +1,14 @@
 """拉取新浪期货连续合约日线，算出最近一个交易日的涨跌。"""
 from __future__ import annotations
 
+from datetime import date, datetime, timedelta, timezone
+
 import akshare as ak
 import pandas as pd
 
 from config import SYMBOLS, TREND_DAYS
+
+_BEIJING = timezone(timedelta(hours=8))
 
 # akshare 返回的列名 → 统一成英文（中英文列名都兼容，防止库升级后列名变化）
 _COLUMN_MAP = {
@@ -100,3 +104,32 @@ def build_brief() -> dict:
 
     latest = max((it["date"] for it in items), default=None)
     return {"date": latest, "items": items, "errors": errors}
+
+
+def beijing_today() -> date:
+    """今天的北京日期（GitHub Actions 的机器是 UTC 时区，不能直接用 date.today()）。"""
+    return datetime.now(_BEIJING).date()
+
+
+def is_trading_day(day: date) -> bool:
+    """判断 day 是不是交易日（用 A 股交易日历，期货节假日休市和 A 股一致）。
+
+    拉不到日历、或日期超出日历范围时，一律按"是交易日"处理（宁可多推一次，不要漏推）。
+    """
+    try:
+        func = getattr(ak, "calendar_trade_date_hist_sina", None) or getattr(
+            ak, "tool_trade_date_hist_sina", None
+        )
+        if func is None:
+            return True
+        df = func()
+        col = "trade_date" if "trade_date" in df.columns else df.columns[0]
+        days = set(pd.to_datetime(df[col]).dt.date)
+        if not days:
+            return True
+        if day < min(days) or day > max(days):
+            return True  # 日历还没覆盖到这一天，没法判断，按交易日处理
+        return day in days
+    except Exception as exc:
+        print(f"[警告] 交易日历获取失败（{exc}），按交易日处理")
+        return True
