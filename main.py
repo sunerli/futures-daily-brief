@@ -3,13 +3,14 @@
 用法（在项目目录里执行）：
     python main.py             # 拉数据 → 打印到终端 → 生成 dist/index.html → 微信推送
     python main.py --no-push   # 只拉数据、生成网页，不推送
+    python main.py --force     # 忽略"非交易日跳过"（周末/节假日也想跑时用）
 """
 from __future__ import annotations
 
 import sys
 
 from config import WEB_URL
-from fetcher import build_brief
+from fetcher import beijing_today, build_brief, is_trading_day
 from notifier import push
 from render import render_report
 
@@ -90,7 +91,14 @@ def print_brief(brief: dict) -> None:
 
 def main() -> int:
     _safe_console()
-    no_push = "--no-push" in sys.argv
+    args = set(sys.argv[1:])
+    no_push = "--no-push" in args
+    force = "--force" in args
+
+    today = beijing_today()
+    if not force and not is_trading_day(today):
+        print(f"今天是 {today:%Y-%m-%d}，不是交易日，今天不推送。")
+        return 0
 
     print("正在从新浪财经拉取数据（沪铜 / 沪铝 / 不锈钢）……")
     brief = build_brief()

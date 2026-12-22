@@ -1,0 +1,45 @@
+name: 期货每日简报
+
+on:
+  schedule:
+    # 北京时间 周一至周五 08:00 自动跑（GitHub 用 UTC 时间：北京 8:00 = UTC 0:00）
+    - cron: "0 0 * * 1-5"
+  workflow_dispatch:   # 也可以在 GitHub 网页上手动点 Run workflow 测试
+
+permissions:
+  contents: write      # 需要把网页推送到 gh-pages 分支
+
+concurrency:
+  group: daily-brief
+  cancel-in-progress: false
+
+jobs:
+  brief:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: 安装依赖
+        run: pip install -r requirements.txt
+
+      - name: 拉数据 + 生成网页 + 微信推送
+        env:
+          SENDKEY: ${{ secrets.SENDKEY }}
+          WEB_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: python main.py
+
+      - name: 发布网页到 GitHub Pages
+        if: hashFiles('dist/index.html') != ''
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          publish_branch: gh-pages
+          commit_message: "自动更新日报网页"
