@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import sys
 
-from config import WEB_URL
+from config import SYMBOLS, WEB_URL
 from fetcher import beijing_today, build_brief, is_trading_day
 from notifier import push
 from render import render_report
@@ -100,14 +100,18 @@ def main() -> int:
         print(f"今天是 {today:%Y-%m-%d}，不是交易日，今天不推送。")
         return 0
 
-    print("正在从新浪财经拉取数据（沪铜 / 沪铝 / 不锈钢）……")
+    names = " / ".join(s["name"] for s in SYMBOLS)
+    print(f"正在从新浪财经拉取数据（{names}）……")
     brief = build_brief()
 
     for err in brief["errors"]:
         print(f"[警告] {err}", file=sys.stderr)
 
     if not brief["items"]:
-        print("[失败] 所有品种都没拉到数据，请检查网络后重试。", file=sys.stderr)
+        if brief["errors"]:
+            print("[失败] 所有品种都没拉到数据，请检查网络后重试。", file=sys.stderr)
+        else:
+            print("[提示] 一个品种都没启用。先在项目目录运行 python symbols.py 选几个品种。", file=sys.stderr)
         return 1
 
     print_brief(brief)
