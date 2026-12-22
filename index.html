@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>期货日报 12-22</title>
+<style>
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: #f2f3f5;
+  color: #111827;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC",
+    "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+  -webkit-tap-highlight-color: transparent;
+}
+.wrap { max-width: 560px; margin: 0 auto; padding: 26px 14px 36px; }
+
+/* 顶部标题区 */
+.top { padding: 2px 6px 18px; }
+.eyebrow { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .12em; color: #6b7280; }
+.date {
+  margin: 2px 0 6px;
+  font-size: 40px; font-weight: 800; line-height: 1.1; letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+}
+.date .weekday { margin-left: 8px; font-size: 15px; font-weight: 600; letter-spacing: 0; color: #6b7280; }
+.sub { margin: 0; font-size: 13px; color: #6b7280; }
+
+/* 品种卡片 */
+.card {
+  position: relative;
+  background: #fff;
+  border-radius: 18px;
+  padding: 16px 16px 14px 20px;
+  margin-bottom: 14px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 4px 14px rgba(16, 24, 40, .05);
+  overflow: hidden;
+}
+.card::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+  background: var(--accent);
+}
+.card.up   { --accent: #d92d20; --soft: #fef3f2; }
+.card.down { --accent: #0b8a5f; --soft: #eaf7f1; }
+.card.flat { --accent: #6b7280; --soft: #f3f4f6; }
+
+.head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.name { font-size: 18px; font-weight: 700; }
+.name .code { margin-left: 6px; font-size: 12px; font-weight: 600; color: #9ca3af; letter-spacing: .04em; }
+.badge {
+  flex: none; padding: 4px 10px; border-radius: 999px;
+  font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums;
+  color: var(--accent); background: var(--soft);
+}
+
+.price-row { display: flex; align-items: baseline; gap: 10px; margin-top: 8px; }
+.price {
+  font-size: 42px; font-weight: 800; line-height: 1.1; letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+}
+.chg { font-size: 17px; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+
+.meta {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 8px;
+  margin-top: 14px; padding-top: 12px; border-top: 1px solid #f0f1f3;
+}
+.meta div { display: flex; flex-direction: column; gap: 1px; }
+.meta span { font-size: 12px; color: #9ca3af; }
+.meta b { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* 走势图 */
+.trend { margin-top: 14px; padding-top: 12px; border-top: 1px solid #f0f1f3; }
+.trend-head {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+  margin-bottom: 6px; font-size: 12px; color: #6b7280;
+}
+.trend-head .range { color: #9ca3af; font-variant-numeric: tabular-nums; }
+.trend svg { display: block; width: 100%; height: auto; }
+.trend-axis {
+  display: flex; justify-content: space-between; margin-top: 2px;
+  font-size: 11px; color: #9ca3af; font-variant-numeric: tabular-nums;
+}
+
+.foot { padding: 10px 0 0; text-align: center; font-size: 12px; line-height: 1.9; color: #9ca3af; }
+.foot p { margin: 0; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <p class="eyebrow">期货每日简报</p>
+    <h1 class="date">12-22<span class="weekday">周二 · 收盘</span></h1>
+    <p class="sub">2026 年 · 上期所主力连续合约 · 数据来源：新浪财经</p>
+  </header>
+
+    <section class="card down">
+      <div class="head">
+        <div class="name">沪铜<span class="code">CU0</span></div>
+        <div class="badge">▼ -1.16%</div>
+      </div>
+      <div class="price-row">
+        <div class="price">91,150</div>
+        <div class="chg">-1,070 点</div>
+      </div>
+      <div class="meta"><div><span>昨收</span><b>92,220</b></div><div><span>开盘</span><b>91,780</b></div><div><span>最高</span><b>92,280</b></div><div><span>最低</span><b>91,100</b></div><div><span>成交量</span><b>7.7 万手</b></div><div><span>持仓量</span><b>17.0 万手</b></div></div>
+      <div class="trend">
+        <div class="trend-head"><span>近 10 个交易日走势</span><span class="range">90,000 – 93,950</span></div>
+        <svg viewBox="0 0 320 88" role="img" aria-label="近 10 日收盘走势"><defs><linearGradient id="grad-CU0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b8a5f" stop-opacity="0.20"/><stop offset="1" stop-color="#0b8a5f" stop-opacity="0"/></linearGradient></defs><polygon points="6.0,88 6.0,13.4 40.2,10.0 74.4,40.5 108.7,60.4 142.9,78.0 177.1,52.2 211.3,24.6 245.6,28.1 279.8,39.8 314.0,58.2 314.0,88" fill="url(#grad-CU0)"/><polyline points="6.0,13.4 40.2,10.0 74.4,40.5 108.7,60.4 142.9,78.0 177.1,52.2 211.3,24.6 245.6,28.1 279.8,39.8 314.0,58.2" fill="none" stroke="#0b8a5f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><circle cx="314.0" cy="58.2" r="3.2" fill="#0b8a5f" stroke="#fff" stroke-width="1.5"/></svg>
+        <div class="trend-axis"><span>12-09</span><span>12-22</span></div>
+      </div>
+    </section>
+
+    <section class="card up">
+      <div class="head">
+        <div class="name">沪铝<span class="code">AL0</span></div>
+        <div class="badge">▲ +0.05%</div>
+      </div>
+      <div class="price-row">
+        <div class="price">19,200</div>
+        <div class="chg">+10 点</div>
+      </div>
+      <div class="meta"><div><span>昨收</span><b>19,190</b></div><div><span>开盘</span><b>19,080</b></div><div><span>最高</span><b>19,345</b></div><div><span>最低</span><b>18,990</b></div><div><span>成交量</span><b>21.3 万手</b></div><div><span>持仓量</span><b>28.0 万手</b></div></div>
+      <div class="trend">
+        <div class="trend-head"><span>近 10 个交易日走势</span><span class="range">18,860 – 20,075</span></div>
+        <svg viewBox="0 0 320 88" role="img" aria-label="近 10 日收盘走势"><defs><linearGradient id="grad-AL0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d92d20" stop-opacity="0.20"/><stop offset="1" stop-color="#d92d20" stop-opacity="0"/></linearGradient></defs><polygon points="6.0,88 6.0,10.0 40.2,30.4 74.4,57.6 108.7,78.0 142.9,69.9 177.1,74.9 211.3,57.0 245.6,68.8 279.8,59.5 314.0,59.0 314.0,88" fill="url(#grad-AL0)"/><polyline points="6.0,10.0 40.2,30.4 74.4,57.6 108.7,78.0 142.9,69.9 177.1,74.9 211.3,57.0 245.6,68.8 279.8,59.5 314.0,59.0" fill="none" stroke="#d92d20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><circle cx="314.0" cy="59.0" r="3.2" fill="#d92d20" stroke="#fff" stroke-width="1.5"/></svg>
+        <div class="trend-axis"><span>12-09</span><span>12-22</span></div>
+      </div>
+    </section>
+
+    <section class="card down">
+      <div class="head">
+        <div class="name">不锈钢<span class="code">SS0</span></div>
+        <div class="badge">▼ -0.40%</div>
+      </div>
+      <div class="price-row">
+        <div class="price">13,680</div>
+        <div class="chg">-55 点</div>
+      </div>
+      <div class="meta"><div><span>昨收</span><b>13,735</b></div><div><span>开盘</span><b>13,735</b></div><div><span>最高</span><b>13,810</b></div><div><span>最低</span><b>13,665</b></div><div><span>成交量</span><b>11.3 万手</b></div><div><span>持仓量</span><b>11.4 万手</b></div></div>
+      <div class="trend">
+        <div class="trend-head"><span>近 10 个交易日走势</span><span class="range">13,525 – 13,825</span></div>
+        <svg viewBox="0 0 320 88" role="img" aria-label="近 10 日收盘走势"><defs><linearGradient id="grad-SS0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b8a5f" stop-opacity="0.20"/><stop offset="1" stop-color="#0b8a5f" stop-opacity="0"/></linearGradient></defs><polygon points="6.0,88 6.0,41.7 40.2,29.3 74.4,63.3 108.7,70.1 142.9,78.0 177.1,64.4 211.3,10.0 245.6,22.5 279.8,30.4 314.0,42.9 314.0,88" fill="url(#grad-SS0)"/><polyline points="6.0,41.7 40.2,29.3 74.4,63.3 108.7,70.1 142.9,78.0 177.1,64.4 211.3,10.0 245.6,22.5 279.8,30.4 314.0,42.9" fill="none" stroke="#0b8a5f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><circle cx="314.0" cy="42.9" r="3.2" fill="#0b8a5f" stroke="#fff" stroke-width="1.5"/></svg>
+        <div class="trend-axis"><span>12-09</span><span>12-22</span></div>
+      </div>
+    </section>
+  <footer class="foot">
+    <p>数据来源：新浪财经（AKShare）· 生成于 2026-12-22 11:51</p>
+    <p>本页仅供个人参考，不构成投资建议</p>
+  </footer>
+</main>
+</body>
+</html>
